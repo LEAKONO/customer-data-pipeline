@@ -32,3 +32,25 @@ def get_postgres_config() -> PostgresConfig:
         user=_require("PG_USER"),
         password=_require("PG_PASSWORD"),
     )
+
+@dataclass(frozen=True)
+class SnowflakeConfig:
+    account: str
+    user: str
+    private_key_path: Path
+    role: str
+    warehouse: str
+    database: str
+    schema: str
+
+
+def get_snowflake_config() -> SnowflakeConfig:
+    return SnowflakeConfig(
+        account=_require("SNOWFLAKE_ACCOUNT"),
+        user=_require("SNOWFLAKE_USER"),
+        private_key_path=Path(_require("SNOWFLAKE_PRIVATE_KEY_PATH")).expanduser(),
+        role=_require("SNOWFLAKE_ROLE"),
+        warehouse=_require("SNOWFLAKE_WAREHOUSE"),
+        database=_require("SNOWFLAKE_DATABASE"),
+        schema=_require("SNOWFLAKE_SCHEMA"),
+    )
