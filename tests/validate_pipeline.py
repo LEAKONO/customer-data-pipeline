@@ -69,19 +69,19 @@ def main() -> int:
     failures = 0
     with get_postgres_connection() as pg_conn, get_snowflake_connection() as sf_conn:
         pg, sf = pg_conn.cursor(), sf_conn.cursor()
-        print(f"{'CHECK':<28}{'POSTGRES':>28}{'SNOWFLAKE':>28}  RESULT")
+        print(f"{'CHECK':<28}{'POSTGRES':>34}{'SNOWFLAKE':>34}  RESULT")
         for name, pg_sql, sf_sql in COMPARISONS:
             source, target = scalar(pg, pg_sql), scalar(sf, sf_sql)
             ok = source == target
             failures += not ok
             status = "PASS" if ok else "FAIL"
-            print(f"{name:<28}{str(source):>28}{str(target):>28}  {status}")
+            print(f"{name:<28}{str(source):>34}{str(target):>34}  {status}")
         for name, sf_sql in INTEGRITY:
             value = scalar(sf, sf_sql)
             ok = value == 0
             failures += not ok
             status = "PASS" if ok else "FAIL"
-            print(f"{name:<28}{'-':>28}{str(value):>28}  {status}")
+            print(f"{name:<28}{'-':>34}{str(value):>34}  {status}")
     print(f"\n{failures} check(s) failed" if failures else "\nAll checks passed")
     return 1 if failures else 0
 
