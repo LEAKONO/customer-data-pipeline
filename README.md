@@ -8,7 +8,7 @@ Power BI report on top.
 > or production-ready. See [limitations](docs/engineering_decisions.md).
 
 **Status:** ingestion, transformation, data tests and orchestration are complete and tested.
-The Power BI report is in progress.
+A one-page Power BI report reads the star schema.
 
 ## Architecture
 
@@ -40,6 +40,12 @@ flowchart LR
 ```
 
 Step-by-step explanation of one run: [docs/architecture.md](docs/architecture.md)
+
+## Report
+
+A one-page Power BI report on the dbt star schema (`fact_orders`, `dim_customers`), connected through a read-only Snowflake role. Every number was checked against the source database. The data is synthetic, so the upward revenue trend reflects how the data was generated, not business growth.
+
+![Power BI report overview](docs/images/report_overview.jpg)
 
 ## What it demonstrates
 
