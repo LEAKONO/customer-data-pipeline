@@ -1,0 +1,4 @@
+Faker==40.69.0
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+snowflake-connector-python==5.4.0
